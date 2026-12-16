@@ -28,10 +28,18 @@ python publication_analyses/cmsirnadb_eval/prepare_cm.py CMsiRNA_data_update.tsv
 
 The transcript JSON supplies the frozen sequences and CDS coordinates for target-site filtering. The v1.3.1.7 corpus supplies the guide and patent overlap flags. The script prints retained and excluded row counts.
 
+To render the CM additions to Fig. 3E–F (transfer), S2 (intake and QC), and S12 (chemistry ranking), run:
+
+```bash
+python publication_analyses/cmsirnadb_eval/plot_publication.py --out figures
+```
+
+The bundled plot data contain intake counts, the seven plotted transfer means and error bars, and per-sequence chemistry-ranking scores from the December 13 rebuild. The renderer computes the S12 intervals by resampling genes.
+
 ## Known gaps
 
 1. **Patent OCR pipeline** (Fig 2 upstream data) is not shipped.
-2. **SFig 9** (greedy beam schematic) and **SFig 11** (CV10 condition-grouped Spearman) have no generating script in this repo.
+2. **SFig 9** (greedy beam schematic) has no generating script in this repo.
 3. **AHSA1 validation data** (Fig 7) is not shipped in this repo; it is distributed with the Zenodo deposit below.
 4. **Dataset, AHSA1 validation data, and model weights** are on Zenodo: [10.5281/zenodo.21824464](https://zenodo.org/records/21824464).
 

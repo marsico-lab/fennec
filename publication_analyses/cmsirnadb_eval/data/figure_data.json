@@ -1,0 +1,959 @@
+{
+  "campaign": "cm_rebuild_20261213",
+  "intake": {
+    "rows": 31889,
+    "dropped": {
+      "in_vivo": 4209,
+      "label": 207,
+      "no_chemistry": 3396,
+      "chem_refused": 36,
+      "too_long": 2003,
+      "not_encodable": 7,
+      "no_mrna": 0,
+      "no_raw_sequence": 1,
+      "qc_no_site": 424,
+      "qc_concentration": 972,
+      "qc_pairing": 6,
+      "qc_short_strand": 3
+    },
+    "target": {
+      "1-2 mismatches": 17320,
+      "exact": 12226,
+      "3-6 mismatches": 2109,
+      "no site (9+)": 118,
+      "at chance (7-8)": 116
+    },
+    "pair": {
+      "perfect": 30932,
+      "95-99%": 602,
+      "90-95%": 188,
+      "<80%": 134,
+      "80-90%": 33
+    },
+    "duration": 5655,
+    "dose_only": 1535
+  },
+  "transfer_mean_and_1.96sem": [
+    [
+      0.527129087982338,
+      0.006365513768496281
+    ],
+    [
+      0.4490586616708125,
+      0.004046860217547553
+    ],
+    [
+      0.46391499757416244,
+      0.018429805784387413
+    ],
+    [
+      0.42270156148981197,
+      0.00803534534391729
+    ],
+    [
+      0.5033080443899149,
+      0.005063175910828376
+    ],
+    [
+      0.5009263964732458,
+      0.003348527055329442
+    ],
+    [
+      0.456545819671731,
+      0.00707420480174162
+    ]
+  ],
+  "sequence_series": [
+    {
+      "corpus": "CM",
+      "gene": "AGT",
+      "base": "AGUUUUGCUGGAAAGUGAGACCC|GUCUCACUUUCCAGCAAAACU",
+      "blend": 0.5898432927531407,
+      "PUB": -0.18392052750730872,
+      "CM": 0.35096963838060996,
+      "_shuffled": -0.6619182897687854
+    },
+    {
+      "corpus": "CM",
+      "gene": "AGT",
+      "base": "AGUUUUGCUGGAAAGUGAGACCC|GUCUCACUUUCCAGCAAAAUU",
+      "blend": 0.2,
+      "PUB": -0.48571428571428577,
+      "CM": 0.3142857142857143,
+      "_shuffled": 0.2
+    },
+    {
+      "corpus": "CM",
+      "gene": "AGT",
+      "base": "CACUUAGACCAAGGAGAAACGGC|CGUUUCUCCUUGGUCUAAGUG",
+      "blend": 0.4821428571428572,
+      "PUB": -0.3035714285714286,
+      "CM": 0.3928571428571429,
+      "_shuffled": 0.5212508771892778
+    },
+    {
+      "corpus": "CM",
+      "gene": "AGT",
+      "base": "UUUAGACCAAGGAGAAACGGC|CGUUUCUCCUUGGUCUAAA",
+      "blend": 0.22055384626273336,
+      "PUB": 0.03583465236644106,
+      "CM": 0.17284406275051456,
+      "_shuffled": 0.07334081039637205
+    },
+    {
+      "corpus": "CM",
+      "gene": "APP",
+      "base": "UUAGGUUGGAUUUUCGUAGCCGU|GGCUACGAAAAUCCAACCUAA",
+      "blend": 0.892857142857143,
+      "PUB": 0.9821428571428572,
+      "CM": 0.8571428571428574,
+      "_shuffled": 0.21428571428571433
+    },
+    {
+      "corpus": "CM",
+      "gene": "APP",
+      "base": "UUCUGAAUAGUUUUGCUCUUUCU|AAAGAGCAAAACUAUUCAGAA",
+      "blend": -0.06725733931663297,
+      "PUB": -0.12481731967068393,
+      "CM": 0.21929119282004053,
+      "_shuffled": 0.3596455964100203
+    },
+    {
+      "corpus": "CM",
+      "gene": "HSD17B13",
+      "base": "UGACAUGAGGUUUUGAUACCAUU|UGGUAUCAAAACCUCAUGUCA",
+      "blend": -0.7714285714285716,
+      "PUB": 0.08571428571428573,
+      "CM": -0.7714285714285716,
+      "_shuffled": 0.22857142857142862
+    },
+    {
+      "corpus": "CM",
+      "gene": "HSD17B13",
+      "base": "UGUGAUCCAAAAAUGUCCUAGUU|CUAGGACAUUUUUGGAUCACA",
+      "blend": -0.08571428571428572,
+      "PUB": -0.2571428571428572,
+      "CM": -0.4285714285714286,
+      "_shuffled": -0.2285714285714286
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UAACUGGUUUGUAGACUAUUUGC|AAAUAGUCUACAAACCAGUUA",
+      "blend": 0.8618702535363875,
+      "PUB": 0.8328817017537652,
+      "CM": 0.6995483684204317,
+      "_shuffled": 0.16920391430220424
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UACCAUGCGAGCUUGGGUCACGU|GUGACCCAAGCUCGCAUGGUA",
+      "blend": -0.06049634332309128,
+      "PUB": 0.14578440113943716,
+      "CM": -0.3876123008122589,
+      "_shuffled": -0.16933432810967552
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UCUCAGGUCAACUGGUUUGUAGG|UACAAACCAGUUGACCUGAGA",
+      "blend": 0.4841269841269842,
+      "PUB": 0.4841269841269842,
+      "CM": 0.3015873015873016,
+      "_shuffled": 0.05555555555555557
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UGCCUAAUGAGCCACACUUGG|AAGUGUGGCUCAUUAGGCA",
+      "blend": 0.15714285714285714,
+      "PUB": 0.1,
+      "CM": -0.0035714285714285726,
+      "_shuffled": -0.5428571428571429
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UUCAACUGGUUUGUAGACUAU|AGUCUACAAACCAGUUGAA",
+      "blend": -0.04195804195804197,
+      "PUB": -0.6328671328671329,
+      "CM": 0.555944055944056,
+      "_shuffled": 0.36363636363636365
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UUCAACUGGUUUGUAGACUAU|AUAGUCUACAAACCAGUUGAA",
+      "blend": -0.3409774436090225,
+      "PUB": 0.05739348370927319,
+      "CM": 0.06491228070175441,
+      "_shuffled": 0.31265664160400997
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UUCAACUGGUUUGUAGACUAUUU|AUAGUCUACAAACCAGUUGAA",
+      "blend": -0.056475460004947,
+      "PUB": 0.24200219141373053,
+      "CM": 0.10369138927953059,
+      "_shuffled": 0.4301564967739653
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UUCUUUGCUUUUACUGACCAUGC|AUGGUCAGUAAAAGCAAAGAA",
+      "blend": 0.616161616161616,
+      "PUB": 0.6686868686868687,
+      "CM": -0.04646464646464646,
+      "_shuffled": -0.00011684604923237196
+    },
+    {
+      "corpus": "CM",
+      "gene": "MAPT",
+      "base": "UUGAAGUCAAGCUUCUCAGAUUU|AUCUGAGAAGCUUGACUUCAA",
+      "blend": 0.8473928471950063,
+      "PUB": 0.6621687432852007,
+      "CM": 0.054810410946652365,
+      "_shuffled": 0.19209225444387376
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AAACCCAGAAUAAAUAUCUUCAA|GAAGAUAUUUAUUCUGGGUUU",
+      "blend": -0.9500000000000001,
+      "PUB": -0.9166666666666666,
+      "CM": -0.7333333333333334,
+      "_shuffled": -0.18333333333333335
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AAAGCAAAACAGGUCUAGA|UCUAGACCUGUUUUGCUUUUU",
+      "blend": 0.8669214468630109,
+      "PUB": -0.37435244296357284,
+      "CM": -0.05910828046793256,
+      "_shuffled": -0.43346072343150543
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AAUAAACUCCAGGCCUAUG|CAUAGGCCUGGAGUUUAUUUU",
+      "blend": 0.3714285714285715,
+      "PUB": -0.08571428571428573,
+      "CM": -0.3142857142857143,
+      "_shuffled": 0.2571428571428572
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AAUAUCUUCAAGUUACAAAAGCA|CUUUUGUAACUUGAAGAUAUU",
+      "blend": -0.06541188901404149,
+      "PUB": -0.7639088421023059,
+      "CM": -0.13221017276529468,
+      "_shuffled": -0.46879786918120947
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AGACCCAAAAGAUAAAUGU|ACAUUUAUCUUUUGGGUCUUU",
+      "blend": 0.12344267996967354,
+      "PUB": -0.18516401995451032,
+      "CM": -0.09258200997725516,
+      "_shuffled": -0.06172133998483677
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AGGCCUAUGAGGGUGCCGC|GCGGCACCCUCAUAGGCCUUU",
+      "blend": 0.2545875386086578,
+      "PUB": 0.43643578047198484,
+      "CM": 0.1454785934906616,
+      "_shuffled": 0.0363696483726654
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AGUAGAGGCAGGCAUCGUCCC|GACGAUGCCUGCCUCUACU",
+      "blend": 0.07610818299315558,
+      "PUB": 0.1860636267911261,
+      "CM": 0.4942780460466048,
+      "_shuffled": 0.194302605992782
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AUAAACUCCAGGCCUAUGA|UCAUAGGCCUGGAGUUUAUUU",
+      "blend": 0.3768511731740915,
+      "PUB": 0.49280538030458115,
+      "CM": 0.2898855178262242,
+      "_shuffled": -0.5797710356524484
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AUCCAGAAAGCUAAGCCUCCAUU|UGGAGGCUUAGCUUUCUGGAU",
+      "blend": -0.75,
+      "PUB": -0.43333333333333335,
+      "CM": 0.016666666666666666,
+      "_shuffled": -0.35
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AUGACCCUGCCCUCGAUUU|AAAUCGAGGGCAGGGUCAUUU",
+      "blend": 0.10811249552346709,
+      "PUB": 0.34235623582431246,
+      "CM": 0.2882999880625789,
+      "_shuffled": 0.30631873731649006
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AUGACUGUCACACUUGCUG|CAGCAAGUGUGACAGUCAU",
+      "blend": 0.44136741475237473,
+      "PUB": 0.7061878636037996,
+      "CM": 0.0,
+      "_shuffled": 0.08827348295047495
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "AUGGAAGACAUGCAGGAUCUUGG|AAGAUCCUGCAUGUCUUCCAU",
+      "blend": 0.13333333333333333,
+      "PUB": -0.7,
+      "CM": 0.35,
+      "_shuffled": 0.21666666666666667
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "CAGGCCUAUGAGGGUGCCG|CGGCACCCUCAUAGGCCUGUU",
+      "blend": 0.9549937104572925,
+      "PUB": 0.8829187134416479,
+      "CM": 0.9549937104572925,
+      "_shuffled": 0.01801874925391118
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "CAUCCCGGCCGCUGACCAC|GUGGUCAGCGGCCGGGAUGUU",
+      "blend": -0.490990253030983,
+      "PUB": -0.10910894511799621,
+      "CM": -0.545544725589981,
+      "_shuffled": -0.32732683535398865
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "CCGAAUAAACUCCAGGCCU|AGGCCUGGAGUUUAUUCGGUU",
+      "blend": -0.34235623582431246,
+      "PUB": -0.4684874806016907,
+      "CM": -0.5585812268712466,
+      "_shuffled": 0.5225437283634242
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "GAAUCCUGCCUCCUUGGUG|CACCAAGGAGGCAGGAUUCUU",
+      "blend": -0.21821789023599242,
+      "PUB": -0.3091420111676559,
+      "CM": -0.0181848241863327,
+      "_shuffled": -0.18184824186332701
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "GAUUCCAUGCUCCUUGACU|AGUCAAGGAGCAUGGAAUCUU",
+      "blend": -0.4818120558297158,
+      "PUB": -0.7412493166611013,
+      "CM": -0.555936987495826,
+      "_shuffled": -0.4076871241636057
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "GCUGGUCCUCAGGGAACCA|UGGUUCCCUGAGGACCAGCUU",
+      "blend": 0.6486749731408026,
+      "PUB": 0.36037498507822363,
+      "CM": 0.6486749731408026,
+      "_shuffled": 0.21622499104693418
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "GUGUCUAGGAGAUACACCU|AGGUGUAUCUCCUAGACACUU",
+      "blend": -0.43643578047198484,
+      "PUB": 0.0727392967453308,
+      "CM": 0.16366341767699433,
+      "_shuffled": -0.8183170883849715
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UAUGCUGGUGUCUAGGAGA|UCUCCUAGACACCAGCAUAUU",
+      "blend": -0.6571428571428573,
+      "PUB": -0.6571428571428573,
+      "CM": -0.7714285714285715,
+      "_shuffled": 0.08571428571428573
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UCCAGGCCUAUGAGGGUGC|GCACCCUCAUAGGCCUGGAUU",
+      "blend": -0.5357142857142858,
+      "PUB": -0.21428571428571433,
+      "CM": -0.5,
+      "_shuffled": -0.14285714285714288
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UCCGAAUAAACUCCAGGCC|GGCCUGGAGUUUAUUCGGAUU",
+      "blend": 0.5405624776173354,
+      "PUB": 0.7567874686642696,
+      "CM": 0.198206241793023,
+      "_shuffled": 0.6486749731408026
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UGACCUCGUGGCCUCAGCA|UGCUGAGGCCACGAGGUCAUU",
+      "blend": -0.14285714285714288,
+      "PUB": -0.028571428571428574,
+      "CM": -0.028571428571428574,
+      "_shuffled": -0.4285714285714286
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UUAAUAAAAAUGCUACAAAACCC|GUUUUGUAGCAUUUUUAUUAA",
+      "blend": 0.02738095238095234,
+      "PUB": -0.819047619047619,
+      "CM": -0.06547619047619052,
+      "_shuffled": -0.3238095238095239
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UUCCGAAUAAACUCCAGGC|GCCUGGAGUUUAUUCGGAA",
+      "blend": 0.43333333333333335,
+      "PUB": 0.049999999999999996,
+      "CM": 0.5333333333333333,
+      "_shuffled": -0.31666666666666665
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UUCCGAAUAAACUCCAGGC|GCCUGGAGUUUAUUCGGAAUU",
+      "blend": 0.28473351617565457,
+      "PUB": -0.11458048521759837,
+      "CM": 0.10912427163580798,
+      "_shuffled": -0.2912294989722727
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UUCCGAAUAAACUCCAGGCCU|GCCUGGAGUUUAUUCGGAA",
+      "blend": -0.22582803361109957,
+      "PUB": -0.21661056285146282,
+      "CM": -0.04147861841836522,
+      "_shuffled": 0.25808918126982805
+    },
+    {
+      "corpus": "CM",
+      "gene": "PCSK9",
+      "base": "UUCCGAAUAAACUCCAGGCCU|GCCUGGAGUUUAUUCGGAAUU",
+      "blend": 0.23944255716935955,
+      "PUB": 0.37676990613413935,
+      "CM": 0.05986063929233989,
+      "_shuffled": 0.2570486275494595
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AAUAAGACAUUAUCCUAAUGGGU|CCAUUAGGAUAAUGUCUUAUU",
+      "blend": 0.4075555245251084,
+      "PUB": 0.3156779322801619,
+      "CM": 0.10717350030615888,
+      "_shuffled": 0.017292805578571168
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "ACAUAAGACAUUAUCCUAAUGGG|CAUUAGGAUAAUGUCUUAUGU",
+      "blend": 0.6122448979591838,
+      "PUB": 0.5459183673469389,
+      "CM": 0.5459183673469389,
+      "_shuffled": -0.18367346938775514
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "ACAUCAAUGAAGGGUACGUUGUU|CAACGUACCCUUCAUUGAUGU",
+      "blend": -0.38809523809523816,
+      "PUB": -0.39761904761904765,
+      "CM": -0.06428571428571428,
+      "_shuffled": -0.44285714285714284
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "ACUGUAGAAAGGCAUGAAGCAUU|UGCUUCAUGCCUUUCUACAG",
+      "blend": -0.28571428571428575,
+      "PUB": -0.3571428571428572,
+      "CM": 0.8571428571428573,
+      "_shuffled": -0.3214285714285715
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "ACUGUAGAAAGGCAUGAAGCAUU|UGCUUCAUGCCUUUCUACAGU",
+      "blend": 0.06904761904761905,
+      "PUB": -0.2119047619047619,
+      "CM": 0.27142857142857146,
+      "_shuffled": 0.34047619047619054
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "ACUGUAGAAAGGCAUGAAGUU|CUUCAUGCCUUUCUACAGUUU",
+      "blend": 0.18787878787878787,
+      "PUB": 0.32121212121212117,
+      "CM": 0.1515151515151515,
+      "_shuffled": 0.3696969696969697
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AGCCAAUGUAGAAAGGCAUGAUU|UCAUGCCUUUCUACAGUGGC",
+      "blend": 0.5000000000000001,
+      "PUB": 0.28571428571428575,
+      "CM": 0.7380952380952381,
+      "_shuffled": -0.4285714285714286
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AGCCACUGUAGAAAGGCAUGAUU|UCAUGCCUUUCUACAGUGGCU",
+      "blend": 0.6904761904761906,
+      "PUB": -0.261904761904762,
+      "CM": 0.5476190476190477,
+      "_shuffled": 0.5476190476190477
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AGGCAUAUCUGGAAGCCAUGUUU|ACAUGGCUUCCAGAUAUGCCU",
+      "blend": -0.28571428571428575,
+      "PUB": -0.5535714285714287,
+      "CM": -0.19642857142857145,
+      "_shuffled": 0.30357142857142866
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AGUGAAAAAGGUGUUCUAAAAUU|UUUUAGAACACCUUUUUCACU",
+      "blend": 0.1449689662657835,
+      "PUB": 0.09398139114697793,
+      "CM": 0.10244400651117047,
+      "_shuffled": -0.016405592594694627
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUAAAACCAACUCAGCUCAGAGG|UCUGAGCUGAGUUGGUUUUAU",
+      "blend": 0.16383616383616387,
+      "PUB": 0.1198801198801199,
+      "CM": 0.1528471528471529,
+      "_shuffled": -0.034958030570534114
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUGUAGAAAAGGCAUGAAGCAGUU|CUGCUUCAUGCCUUUCUACA",
+      "blend": 0.3186147186147187,
+      "PUB": 0.45898268398268405,
+      "CM": 0.41031746031746036,
+      "_shuffled": -0.002207218534521993
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUGUAGAAAGGCAUGAAGCAGUU|CUGCUUCAUGCCUUUCUACA",
+      "blend": 0.2749858836815359,
+      "PUB": -0.0220214568040655,
+      "CM": 0.24223602484472054,
+      "_shuffled": -0.17673630717108982
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUGUAGAAAGGCAUGAAGCAGUU|CUGCUUCAUGCCUUUCUACAU",
+      "blend": 0.22458791208791204,
+      "PUB": 0.06978021978021978,
+      "CM": 0.14107142857142851,
+      "_shuffled": 0.023489010989010996
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUGUAGAAAGGCAUGAAGCUU|GCUUCAUGCCUUUCUACAUUU",
+      "blend": -0.19696969696969693,
+      "PUB": -0.35530303030303034,
+      "CM": -0.2318181818181818,
+      "_shuffled": 0.02954545454545454
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUUACAUAAGACAUUAUCCUAGU|UAGGAUAAUGUCUUAUGUAAU",
+      "blend": 0.25973729516263255,
+      "PUB": 0.33703637868706643,
+      "CM": 0.1303425646805901,
+      "_shuffled": 0.14099375986700835
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUUUUAGUAGUCAAGGUUAUCAU|GAUAACCUUGACUACUAAAAU",
+      "blend": -0.08639455782312928,
+      "PUB": -0.051020408163265314,
+      "CM": 0.13129251700680275,
+      "_shuffled": -0.11972789115646261
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUUUUAGUAGUCAAGGUUAUCGU|GAUAACCUUGACUACUAAAAU",
+      "blend": -0.10476190476190478,
+      "PUB": -0.3238095238095238,
+      "CM": -0.49523809523809526,
+      "_shuffled": -0.11428571428571428
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUUUUCAUAAAACCAACUCAGCU|CUGAGUUGGUUUUAUGAAAAU",
+      "blend": 0.4798319153079147,
+      "PUB": 0.4213745431153323,
+      "CM": 0.21622256582817062,
+      "_shuffled": 0.022170469830044233
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "AUUUUCAUAAAACCAACUCAGUC|CUGAGUUGGUUUUAUGAAAAU",
+      "blend": 0.09523809523809525,
+      "PUB": -0.20000000000000004,
+      "CM": -0.6952380952380953,
+      "_shuffled": 0.20000000000000004
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "UAGAAAGGCAUGAAGCAGGAAUU|UUCCUGCUUCAUGCCUUUCUA",
+      "blend": 0.7619047619047621,
+      "PUB": 0.5714285714285715,
+      "CM": 0.6666666666666669,
+      "_shuffled": 0.1666666666666667
+    },
+    {
+      "corpus": "CM",
+      "gene": "PNPLA3",
+      "base": "UAGAAGCCCAGGAAGCCGCUU|GCGGCUUCCUGGGCUUCUAUU",
+      "blend": -0.3214285714285715,
+      "PUB": -0.03571428571428572,
+      "CM": -0.5,
+      "_shuffled": -0.39285714285714296
+    },
+    {
+      "corpus": "PUB",
+      "gene": "APP",
+      "base": "UUAGGUUGGAUUUUCGUAGCCGU|AAUCCAACCUAAAAGCAUCGG",
+      "blend": 0.892857142857143,
+      "PUB": 0.9285714285714287,
+      "CM": 0.8571428571428574,
+      "_shuffled": -0.16071428571428575
+    },
+    {
+      "corpus": "PUB",
+      "gene": "APP",
+      "base": "UUCUGAAUAGUUUUGCUCUUUCU|AAGACUUAUCAAAACGAGAAA",
+      "blend": -0.037851664322816614,
+      "PUB": -0.05234594021412786,
+      "CM": -0.010948728596163498,
+      "_shuffled": 0.12565156609307165
+    },
+    {
+      "corpus": "PUB",
+      "gene": "C3",
+      "base": "AGUAAUUGUAGAGAACGGCUCGG|UCAUUAACAUCUCUUGCCGAG",
+      "blend": 0.2553113553113553,
+      "PUB": 0.1285714285714286,
+      "CM": 0.20256410256410254,
+      "_shuffled": -0.45567765567765567
+    },
+    {
+      "corpus": "PUB",
+      "gene": "HAO1",
+      "base": "UAUAUUUCCAGGAUGAAAGUCCA|AUAUAAAGGUCCUACUUUCAG",
+      "blend": 0.331657677222952,
+      "PUB": -0.1329159111306099,
+      "CM": 0.4614903233547989,
+      "_shuffled": -0.1121490046665939
+    },
+    {
+      "corpus": "PUB",
+      "gene": "HAO1",
+      "base": "UUGUCGAUGACUUUCACAUUCUG|AACAGCUACUGAAAGUGUAAG",
+      "blend": 0.026300895095409317,
+      "PUB": -0.5682975384876244,
+      "CM": 0.3483758921110541,
+      "_shuffled": -0.009979013007565513
+    },
+    {
+      "corpus": "PUB",
+      "gene": "MAPT",
+      "base": "UACCAUGCGAGCUUGGGUCACGU|AUGGUACGCUCGAACCCAGUG",
+      "blend": 0.0952768420864183,
+      "PUB": 0.19291850110145367,
+      "CM": -0.3991943926721202,
+      "_shuffled": 0.07547959203082881
+    },
+    {
+      "corpus": "PUB",
+      "gene": "MAPT",
+      "base": "UUCUUUGCUUUUACUGACCAUGC|AAGAAACGAAAAUGACUGGUA",
+      "blend": 0.31428571428571433,
+      "PUB": 0.3904761904761905,
+      "CM": 0.04761904761904762,
+      "_shuffled": -0.27619047619047626
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UAACGGAUGUUGUAAAAUAUAUC|AUUGCCUACAACAUUUUAUAU",
+      "blend": 0.4732142857142858,
+      "PUB": 0.23214285714285718,
+      "CM": 0.4464285714285715,
+      "_shuffled": -0.017857142857142877
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UACGGAAGAUUGUUUUCCCUUUG|AUGCCUUCUAACAAAAGGGAA",
+      "blend": 0.31449876165661106,
+      "PUB": 0.22055936771721713,
+      "CM": 0.5007806065523626,
+      "_shuffled": -0.00801886654531826
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UACGUAAGGUUUGUUUCACAUGG|AUGCAUUCCAAACAAAGUGUA",
+      "blend": 0.5,
+      "PUB": 0.3571428571428572,
+      "CM": 0.5,
+      "_shuffled": 0.014285714285714301
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UCAGUAAAAGUGUACUCGACACC|AGUCAUUUUCACAUGAGCUGU",
+      "blend": 0.43035714285714294,
+      "PUB": 0.5857142857142859,
+      "CM": 0.43392857142857155,
+      "_shuffled": 0.02142857142857142
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UCAGUAAAAGUGUACUCGACAUU|AGUCAUUUUCACAUGAGCUGU",
+      "blend": 0.4694958398829987,
+      "PUB": 0.6422843972578305,
+      "CM": 0.3908282616883113,
+      "_shuffled": -0.03965281744926635
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UCUACGACAAAGAAGAUCAUGUG|AGAUGCUGUUUCUUCUAGUAC",
+      "blend": 0.4,
+      "PUB": 0.4,
+      "CM": 0.27142857142857146,
+      "_shuffled": 0.15714285714285714
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UGAAAAGUGAAUUCUCCUACACG|ACUUUUCACUUAAGAGGAUGU",
+      "blend": 0.4121160241103646,
+      "PUB": 0.029088256817839674,
+      "CM": 0.4450982436292019,
+      "_shuffled": 0.15824512312961017
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UGCAAACUAGGUAACUAUCAAGG|ACGUUUGAUCCAUUGAUAGUU",
+      "blend": -0.15791450948813807,
+      "PUB": -0.37540401599192086,
+      "CM": -0.22718973027763512,
+      "_shuffled": 0.17037008592831457
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UGUGAAUUCUCCUACACAGAAGC|ACACUUAAGAGGAUGUGUCUU",
+      "blend": 0.01438999508851278,
+      "PUB": -0.0715328522313699,
+      "CM": 0.05703857634005869,
+      "_shuffled": 0.001772773647573847
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SCN9A",
+      "base": "UUCACUACGACAAAGAAGAUCGU|AAGUGAUGCUGUUUCUUCUAG",
+      "blend": 0.8840067355644357,
+      "PUB": 0.732362438415922,
+      "CM": 0.8658618161350066,
+      "_shuffled": 0.06526221140868266
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UAAAGUGAGGACCUGCACUGGUG|AUUUCACUCCUGGACGUGACC",
+      "blend": 0.6000000000000001,
+      "PUB": 0.7857142857142858,
+      "CM": 0.7142857142857144,
+      "_shuffled": -0.0785714285714286
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UACAUGCCUCUCUUCAUCCUUUG|AUGUACGGAGAGAAGUAGGAA",
+      "blend": 0.5523809523809524,
+      "PUB": 0.580952380952381,
+      "CM": 0.7428571428571429,
+      "_shuffled": -0.057142857142857155
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UCUUUCCUUCUGCUCGAAAUUGG|AGAAAGGAAGACGAGCUUUAA",
+      "blend": 0.8775510204081634,
+      "PUB": 0.9183673469387755,
+      "CM": 0.9183673469387755,
+      "_shuffled": 0.09387755102040818
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UUCAUUUCCACCUUUGCCCAAGU|AAGUAAAGGUGGAAACGGGUU",
+      "blend": 0.8857142857142858,
+      "PUB": 0.8857142857142858,
+      "CM": 0.48571428571428577,
+      "_shuffled": 0.21904761904761907
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UUCCUUCUGCUCGAAAUUGAUGG|AAGGAAGACGAGCUUUAACUA",
+      "blend": 0.8652764574820673,
+      "PUB": 0.8135976121267795,
+      "CM": 0.4240250878484857,
+      "_shuffled": -0.10848800392918978
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UUUACUUUCCUUCUGCUCGAAAU|AAAUGAAAGGAAGACGAGCUU",
+      "blend": 0.6383213057842474,
+      "PUB": -0.0034150073672308753,
+      "CM": 0.5594370348044234,
+      "_shuffled": 0.1435871084767321
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UUUCACUGGUCCAUUACUUUCCU|AAAGUGACCAGGUAAUGAAAG",
+      "blend": 0.8693877551020409,
+      "PUB": 0.9102040816326531,
+      "CM": 0.46938775510204084,
+      "_shuffled": 0.020408163265306114
+    },
+    {
+      "corpus": "PUB",
+      "gene": "SOD1",
+      "base": "UUUCUUCAUUUCCACCUUUGCCC|AAAGAAGUAAAGGUGGAAACG",
+      "blend": 0.7714285714285715,
+      "PUB": 0.8666666666666668,
+      "CM": 0.7333333333333334,
+      "_shuffled": -0.08571428571428574
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TMPRSS6",
+      "base": "UUGUACCCUAGGAAAUACCAGAG|AACAUGGGAUCCUUUAUGGUC",
+      "blend": 0.31086489340023427,
+      "PUB": -0.24002368044778669,
+      "CM": 0.48378479322280066,
+      "_shuffled": 0.15556913056313199
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "AGUAAAAAUGGAAUACUCUUGGU|UCAUUUUUACCUUAUGAGAAC",
+      "blend": -0.15681818181818186,
+      "PUB": 0.4090909090909091,
+      "CM": -0.04318181818181818,
+      "_shuffled": -0.004545454545454526
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "AUAAAAAUGGAAUACUCUUGG|UAUUUUUACCUUAUGAGAA",
+      "blend": 0.4910714285714286,
+      "PUB": 0.3928571428571429,
+      "CM": 0.2946428571428572,
+      "_shuffled": -0.10352700501160514
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "AUAAAAAUGGAAUACUCUUGGCC|UAUUUUUACCUUAUGAGAACC",
+      "blend": 0.11607142857142859,
+      "PUB": 0.16964285714285718,
+      "CM": 0.16071428571428575,
+      "_shuffled": 0.053571428571428575
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "AUAAAAAUGGAAUACUCUUGGUU|UAUUUUUACCUUAUGAGAACC",
+      "blend": 0.12381699188191793,
+      "PUB": 0.1629457159904018,
+      "CM": 0.29935877351307116,
+      "_shuffled": -0.06656947462090718
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "AUAGUAAAAAUGGAAUACUCUUG|UAUCAUUUUUACCUUAUGAGA",
+      "blend": 0.19093406593406595,
+      "PUB": 0.09478021978021978,
+      "CM": 0.3516483516483516,
+      "_shuffled": -0.45879120879120877
+    },
+    {
+      "corpus": "PUB",
+      "gene": "TTR",
+      "base": "UUAGUAAAAAUGGAAUACUCUUG|AAUCAUUUUUACCUUAUGAGA",
+      "blend": 0.2410714285714286,
+      "PUB": 0.21428571428571433,
+      "CM": 0.19642857142857142,
+      "_shuffled": -0.0803571428571429
+    }
+  ]
+}
