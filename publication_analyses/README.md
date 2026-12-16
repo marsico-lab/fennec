@@ -16,6 +16,18 @@ This directory holds standalone plotting scripts that produce the paper's figure
 | `OligoFormer/` | SFig 6-8 benchmark and concentration-correlation panels | `plot_oligoformer_efficacy.py`, `plot_benchmark_comparison.py`, `plot_inter_dataset_validation.py` |
 | `APP_Val/` | Zero-shot APP table | `table_zeroshot_app.py` |
 
+## QC-filtered CMsiRNAdb data
+
+The [compressed CSV](cmsirnadb_eval/data/cm_invitro_v3.csv.gz) contains the 31,889 in-vitro records used for the CM comparison. Read it directly with pandas. Its `chemistry_schema` column selects 40 channels per strand during preprocessing. Training on these 80-channel duplex inputs requires matching weights.
+
+To rebuild from the original inputs, install FENNEC and run from the repository root:
+
+```bash
+python publication_analyses/cmsirnadb_eval/prepare_cm.py CMsiRNA_data_update.tsv train_data_v1.3.1.7_all.csv gene_mrna_sequences.json cm_invitro_v3.csv.gz
+```
+
+The transcript JSON supplies the frozen sequences and CDS coordinates for target-site filtering. The v1.3.1.7 corpus supplies the guide and patent overlap flags. The script prints retained and excluded row counts.
+
 ## Known gaps
 
 1. **Patent OCR pipeline** (Fig 2 upstream data) is not shipped.

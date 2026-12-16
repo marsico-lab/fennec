@@ -10,6 +10,7 @@ from .fm_utils import (
     save_orthrus_one_hot,
     reload_fm_outputs,
 )
+from .chemistry_encoding import encode_chemistry, resolve_chemistry_schema
 from .featurizer import (helm_one_hot_encode,
                         generate_feature_vector_encoding,
                         apply_internal_features_condensed,
@@ -37,7 +38,13 @@ ONE_HOT_FEATURE_LEN = (
 
 
 def prepare_meta_features_and_one_hot(train_data,
-                                      with_passenger=True):
+                                      with_passenger=True, chemistry_schema=None):
+    schema = resolve_chemistry_schema(train_data, chemistry_schema)
+    def encode_strand(sequence):
+        if schema == "legacy":
+            return helm_one_hot_encode(sequence, one_hot_len=ONE_HOT_FEATURE_LEN)
+        return encode_chemistry(sequence, schema=schema)
+
     feature_df = generate_feature_vector_encoding(train_data).fillna(0)
 
     if 'siRNA_list' not in train_data.columns and 'HELM' in train_data.columns:
@@ -51,12 +58,12 @@ def prepare_meta_features_and_one_hot(train_data,
         train_data['siRNA_passenger_list'] = passengers
         train_data['siRNA'] = unmod_guides
 
-    X_hot = train_data.siRNA_list.map(lambda x: helm_one_hot_encode(x, one_hot_len=ONE_HOT_FEATURE_LEN)).values.tolist()
+    X_hot = train_data.siRNA_list.map(encode_strand).values.tolist()
 
 
     X = torch.tensor(X_hot).type(torch.float32)
     if with_passenger:
-        X_hot2 = train_data.siRNA_passenger_list.map(lambda x: helm_one_hot_encode(x, one_hot_len=ONE_HOT_FEATURE_LEN)).values.tolist()
+        X_hot2 = train_data.siRNA_passenger_list.map(encode_strand).values.tolist()
 
         X2 = torch.tensor(X_hot2).type(torch.float32)
         X = torch.cat([X, X2], dim=2)
@@ -315,7 +322,13 @@ def preprocess_input_tracks(
         conc = pd.to_numeric(data['siRNA_concentration'], errors='coerce').fillna(1.0)
     else:
         conc = pd.Series(1.0, index=data.index)
-    data['siRNA_concentration'] = np.log(np.clip(conc.astype(float), a_min=1e-8, a_max=None))
+    concentration = np.clip(conc.astype(float), a_min=1e-8, a_max=None)
+    if resolve_chemistry_schema(data) == "terminal_v3":
+        data["siRNA_concentration"] = np.log10(concentration)
+        duration = data.get("Duration_after_transfection_h", pd.Series(24.0, index=data.index))
+        data["Duration_after_transfection_h"] = pd.to_numeric(duration, errors="coerce").fillna(24.0)
+    else:
+        data["siRNA_concentration"] = np.log(concentration)
 
     if 'mRNA_remaining_pct' not in data.columns:
         raise ValueError("DataFrame must contain 'mRNA_remaining_pct' column.")
