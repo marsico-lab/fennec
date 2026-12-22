@@ -153,7 +153,7 @@ def plot_fig3(transfer, nested, series, output):
     axes[0].set_ylabel("Per-gene Spearman ρ", fontsize=12)
     axes[0].text(0, -.38, "F = Fennec curated data\nCM = CMsiRNAdb",
                  transform=axes[0].transAxes, fontsize=12, va="top")
-    axes[1].set_ylabel("Row-weighted mean\nwithin-gene Spearman ρ", fontsize=12)
+    axes[1].set_ylabel("Sample-size-weighted mean\nwithin-gene Spearman ρ", fontsize=12)
     draw_block_boxes(series, axes[2])
     for ax in axes:
         ax.set_facecolor("white")

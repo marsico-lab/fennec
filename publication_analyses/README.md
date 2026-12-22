@@ -47,7 +47,7 @@ To render the CM additions to Fig. 3E–G (transfer, pooled evaluation and chemi
 python publication_analyses/cmsirnadb_eval/plot_publication.py --out figures
 ```
 
-The December 13 rebuild supplies the intake counts, four transfer estimates and per-sequence scores. Fig. 3F uses the December 17 inner-validation results, with the row-weighted mean within-gene Spearman correlation recorded for each of ten seeds per arm. Fig. 3G weights sequence pairs equally and bootstraps genes for 95% intervals. S12 shows the same 32 pairs for the Fennec-only model evaluated on Fennec curated data.
+The December 13 rebuild supplies the intake counts, four transfer estimates and per-sequence scores. Fig. 3F uses the December 17 inner-validation results, with the sample-size-weighted mean within-gene Spearman correlation recorded for each of ten seeds per arm. Each eligible gene contributes in proportion to its number of held-out observations after averaging repeats. Fig. 3G weights sequence pairs equally and bootstraps genes for 95% intervals. S12 shows the same 32 pairs for the Fennec-only model evaluated on Fennec curated data.
 
 ## Known gaps
 
