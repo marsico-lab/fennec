@@ -49,8 +49,8 @@ src/fennec/                    # main package
 
 helper_scripts/                # data-prep utilities (mRNA fetch, in-vitro CSV preproc)
 tests/                         # env + HELM converter + HELM validation tests
-figures/                       # model_architecture.py (reproduces SFig 4)
-publication_analyses/          # scripts producing the paper's Figs 2–7 and SFigs 1–11
+figures/                       # model_architecture.py (reproduces SFig 6)
+publication_analyses/          # scripts producing the paper's Figs 2–7 and SFigs 1–12
                                # See publication_analyses/README.md for figure→code map
 ```
 
@@ -123,18 +123,17 @@ Each figure maps to a script in this repo. See `publication_analyses/README.md` 
 |---|---|---|
 | **Fig 1** | Architecture cartoon | `documentation/FENNEC.png` + `figures/model_architecture.py` |
 | **Fig 2** | Dataset overview (per-gene N, KD/mod distributions) | `publication_analyses/patent_stats/plot_dataset_overview.py`, `investigate_chemical_diversity_for_design/plot_chemical_diversity.py` |
-| **Fig 3** | Model performance + ablation + ensembling gain | `publication_analyses/ablation/plot_ablation_fig3.py` |
-| **Fig 4** | Data-efficiency curves (ACVR1C, JAK1) | `publication_analyses/ACVR1C_val/plot_data_efficiency_fig4.py`, `roche_val/plot_data_efficiency_fig4.py` |
+| **Fig 3A–D** | Model performance + ablation + ensembling gain | `publication_analyses/ablation/plot_ablation_fig3.py` |
+| **Fig 3E–G, SFig 2, SFig 12** | Transfer, chemistry ranking and CMsiRNAdb intake | `publication_analyses/cmsirnadb_eval/plot_publication.py` |
+| **Fig 4, SFig 11** | Data efficiency (ACVR1C, JAK1) | `publication_analyses/plot_fig4.py` |
 | **Fig 5** | Integrated-Gradients attribution maps | `publication_analyses/deep_feature_importance/compute_integrated_gradients.py` |
 | **Fig 6** | Greedy beam *in-silico* modification scan | `publication_analyses/chem_mod_walk_exp/plot_mod_enhancer_final_graph_helm.py` |
 | **Fig 7** | AHSA1 experimental validation | see paper; design pipeline in `src/fennec/seq_designer/` |
 | **SFig 1** | Assay/meta-context composition (transfection, concentration, cell line, duration, modification frequencies) | `publication_analyses/patent_stats/plot_dataset_overview.py` (`categorical_summaries.png`, `composition.png`) |
-| **SFig 2-4** | Orthrus embedding correlations, MI, PCA | `publication_analyses/patent_stats/plot_embedding_correlations.py` |
-| **SFig 5** | Detailed architecture | `figures/model_architecture.py` |
-| **SFig 6-8** | AHSA1 benchmark and concentration-correlation panels | `publication_analyses/OligoFormer/plot_benchmark_comparison.py`, `plot_oligoformer_efficacy.py`, `plot_inter_dataset_validation.py` |
-| **SFig 9** | Greedy beam search schematic | schematic only — no generating script |
-| **SFig 10** | ACVR1C at 0.1/1/10 nM | `publication_analyses/ACVR1C_val/plot_acvr1c_sfig9.py` (filename retains an earlier figure number) |
-| **SFig 11** | CV10 condition-grouped Spearman | not shipped |
+| **SFig 3-5** | Orthrus embedding correlations, MI, PCA | `publication_analyses/patent_stats/plot_embedding_correlations.py` |
+| **SFig 6** | Detailed architecture | `figures/model_architecture.py` |
+| **SFig 7-9** | AHSA1 benchmark and concentration-correlation panels | `publication_analyses/OligoFormer/plot_benchmark_comparison.py`, `plot_oligoformer_efficacy.py`, `plot_inter_dataset_validation.py` |
+| **SFig 10** | Greedy beam search schematic | schematic only — no generating script |
 | **Zero-shot APP / JAK1 tables** | Cross-experiment eval | `publication_analyses/APP_Val/table_zeroshot_app.py`, `roche_val/table_zeroshot_jak1.py` |
 
 ## Testing

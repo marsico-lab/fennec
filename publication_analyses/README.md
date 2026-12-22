@@ -6,15 +6,28 @@ This directory holds standalone plotting scripts that produce the paper's figure
 
 | Subdir | Figures/Tables produced | Script |
 |---|---|---|
-| `patent_stats/` | Fig 2 (dataset overview); SFig 1 (assay/meta composition); SFig 2-4 (embedding correlations, MI, PCA) | `plot_dataset_overview.py`, `plot_embedding_correlations.py` |
+| `patent_stats/` | Fig 2 (dataset overview); SFig 1 (assay/meta composition); SFig 3-5 (embedding correlations, MI, PCA) | `plot_dataset_overview.py`, `plot_embedding_correlations.py` |
 | `investigate_chemical_diversity_for_design/` | Fig 2 chemical-diversity panel | `plot_chemical_diversity.py` |
 | `ablation/` | Fig 3 model performance + ablation | `plot_ablation_fig3.py` |
-| `ACVR1C_val/` | Fig 4 (ACVR1C data-efficiency) + SFig 10 | `plot_data_efficiency_fig4.py`, `plot_acvr1c_sfig9.py` (filename retains an earlier figure number) |
-| `roche_val/` | Fig 4 (JAK1 data-efficiency) + zero-shot JAK1 table | `plot_data_efficiency_fig4.py`, `table_zeroshot_jak1.py` |
+| `cmsirnadb_eval/` | Fig 3E–G, S2 and S12 | `plot_publication.py` |
+| This directory | Fig 4 and S11 | `plot_fig4.py` |
+| `roche_val/` | Zero-shot JAK1 table | `table_zeroshot_jak1.py` |
 | `deep_feature_importance/` | Fig 5 IG attribution maps | `compute_integrated_gradients.py` |
 | `chem_mod_walk_exp/` | Fig 6 greedy beam modification scan | `plot_mod_enhancer_final_graph_helm.py`, `mod_enhancer_closed_world_clean_helm.py`, `generate_mod_enhancer_aux_inputs.py` |
-| `OligoFormer/` | SFig 6-8 benchmark and concentration-correlation panels | `plot_oligoformer_efficacy.py`, `plot_benchmark_comparison.py`, `plot_inter_dataset_validation.py` |
+| `OligoFormer/` | SFig 7-9 benchmark and concentration-correlation panels | `plot_oligoformer_efficacy.py`, `plot_benchmark_comparison.py`, `plot_inter_dataset_validation.py` |
 | `APP_Val/` | Zero-shot APP table | `table_zeroshot_app.py` |
+
+## Data efficiency (Fig. 4 and S11)
+
+From the repository root, run
+
+```bash
+python publication_analyses/plot_fig4.py --out figures
+```
+
+The bundled `fig4_scores.csv.gz` contains per-seed AUROC and Spearman scores from the December 17 held-out predictions. Fig. 4 and S11 share the ACVR1C 10 nM scores for the two main models. Bars show means ± 1.96 SE across ten seeds on fixed splits.
+
+To rescore held-out predictions, add `--predictions predictions.csv` with one row per measurement and seed. Use columns `target,dose,model,fraction,seed,measured,predicted` with dose in nM, fractions from 0 to 0.8 and both measurements and predictions expressed as remaining mRNA. Within each group, measured values at or below the median are positive. AUROC ranks continuous predictions from lowest remaining mRNA to highest. The older target-specific plotting scripts accept precomputed AUC values and cannot establish the scoring convention.
 
 ## QC-filtered CMsiRNAdb data
 
@@ -28,18 +41,18 @@ python publication_analyses/cmsirnadb_eval/prepare_cm.py CMsiRNA_data_update.tsv
 
 The transcript JSON supplies the frozen sequences and CDS coordinates for target-site filtering. The v1.3.1.7 corpus supplies the guide and patent overlap flags. The script prints retained and excluded row counts.
 
-To render the CM additions to Fig. 3E–F (transfer), S2 (intake and QC), and S12 (chemistry ranking), run:
+To render the CM additions to Fig. 3E–G (transfer, pooled evaluation and chemistry ranking), S2 (intake and QC), and S12 (per-gene histogram), run:
 
 ```bash
 python publication_analyses/cmsirnadb_eval/plot_publication.py --out figures
 ```
 
-The bundled plot data contain intake counts, the seven plotted transfer means and error bars, and per-sequence chemistry-ranking scores from the December 13 rebuild. The renderer computes the S12 intervals by resampling genes.
+The December 13 rebuild supplies the intake counts, four transfer estimates and per-sequence scores. Fig. 3F uses the December 17 inner-validation results, with the row-weighted mean within-gene Spearman correlation recorded for each of ten seeds per arm. Fig. 3G weights sequence pairs equally and bootstraps genes for 95% intervals. S12 shows the same 32 pairs for the Fennec-only model evaluated on Fennec curated data.
 
 ## Known gaps
 
 1. **Patent OCR pipeline** (Fig 2 upstream data) is not shipped.
-2. **SFig 9** (greedy beam schematic) has no generating script in this repo.
+2. **SFig 10** (greedy beam schematic) has no generating script in this repo.
 3. **AHSA1 validation data** (Fig 7) is not shipped in this repo; it is distributed with the Zenodo deposit below.
 4. **Dataset, AHSA1 validation data, and model weights** are on Zenodo: [10.5281/zenodo.21824464](https://zenodo.org/records/21824464).
 

@@ -18,7 +18,6 @@ DEFAULT_DURATION_H = 24.0
 SUPP_PANEL, SUPP_GREY = "#f5f5f5", "#808080"
 SUPP_TEAL = "#44abbc"
 SUPP_RAMP = ["#a9dbe4", "#6cc3d1", "#44abbc", "#2b7f8d", "#17505a"]
-GREY_BAR = "#777777"
 
 plt.rcParams.update({
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
@@ -131,69 +130,35 @@ def plot_intake(qc, output):
         plt.close(fig)
 
 
-def plot_transfer(bars, output):
-    lo, hi = 0.14, 0.55
-    labels = ["publication\n→ publication", "CMsiRNAdb\n→ CMsiRNAdb",
-              "CMsiRNAdb\n→ publication*", "publication\n→ CMsiRNAdb*",
-              "both\ncorpora", "publication\nonly", "CMsiRNAdb\nonly"]
-    categories = [(label, [bar]) for label, bar in zip(labels, bars, strict=True)]
-    cats_l, cats_r = categories[:4], categories[4:]
-    letters = ("E", "F")
-
-    def draw(ax, cats, title, letter):
-        for xi, (lab, bars) in enumerate(cats):
-            col = GREY_BAR
-            n = len(bars)
-            w = 0.8 / n
-            for k, (v, half) in enumerate(bars):
-                x = xi - 0.4 + w * (k + 0.5)
-                ax.bar([x], [v - lo], width=w * 0.92, bottom=lo, color=col,
-                       alpha=0.35 if (n > 1 and k == 0) else 0.85, zorder=3,
-                       yerr=([[half], [half]] if half else None),
-                       error_kw=dict(ecolor="#222222", elinewidth=0.9, capsize=2.5,
-                                     capthick=0.9, zorder=4))
-                ax.text(x, (lo + v) / 2, f"{v:.3f}", ha="center", va="center",
-                        rotation=90, fontsize=7, zorder=5)
-        ax.set_xticks(range(len(cats)), [c[0] for c in cats], fontsize=8)
-        ax.tick_params(axis="x", labelrotation=45)
-        for t in ax.get_xticklabels():
-            t.set_ha("right")
-        ax.set_ylim(lo, hi)
-        ax.set_xlim(-0.6, len(cats) - 0.4)
-        ax.set_facecolor("white")
-        ax.grid(False)
+def plot_fig3(transfer, nested, series, output):
+    fig, axes = plt.subplots(1, 3, figsize=(13.3, 4.4), gridspec_kw={"width_ratios": [1, .9, 1.65]},
+                             facecolor="white")
+    fig.subplots_adjust(left=.055, right=.99, top=.83, bottom=.31, wspace=.58)
+    pooled = [(nested[arm].mean(), 1.96 * nested[arm].sem()) for arm in ["blend", "PUB", "CM"]]
+    for ax, title, values, labels in [
+        (axes[0], "E   Separate corpora", transfer, ["F → F", "CM → CM", "CM → F*", "F → CM*"]),
+        (axes[1], "F   Pooled evaluation\n     by CV gene μ", pooled,
+         ["Both corpora", "Fennec curated\ndata only", "CMsiRNAdb\nonly"]),
+    ]:
+        means, errors = np.array(values).T
+        x = np.arange(len(means))
+        ax.bar(x, means, color="#888888", width=.74, yerr=errors, capsize=3)
+        for i, value in enumerate(means):
+            ax.text(i, .32, f"{value:.3f}", rotation=90, ha="center", va="center", fontsize=12)
+        ax.set(ylim=(.14, .55), yticks=[.2, .3, .4, .5])
+        ax.set_xticks(x, labels, rotation=30, ha="right", fontsize=11.5)
+        ax.grid(axis="y", alpha=.25)
         ax.set_axisbelow(True)
-        for side in ("top", "right", "bottom", "left"):
-            ax.spines[side].set_visible(True)
-            ax.spines[side].set_color("black")
-            ax.spines[side].set_linewidth(0.55)
-        ticks = [t for t in np.arange(0.2, hi + 1e-9, 0.1)]
-        ax.set_yticks(ticks, [f"{t:.1f}" for t in ticks])
-        for yt in ticks:
-            ax.axhline(yt, color="#d4d4d4", linewidth=0.7, zorder=0)
-        ax.tick_params(axis="both", which="major", direction="in", length=4, width=0.55,
-                       labelsize=8, colors="black")
-        ax.set_title(title, fontsize=8.5, pad=4, loc="left")
-        ax.set_xlabel("")
-        ax.set_ylabel("")
-        ax.tick_params(axis="x", pad=1)
-        if letter:
-            ax.annotate(letter, xy=(0, 1), xycoords="axes fraction",
-                        xytext=(-52, 12), textcoords="offset points",
-                        fontsize=13, fontweight="bold", va="top", ha="left")
-
-    with plt.rc_context({"savefig.facecolor": "white", "figure.facecolor": "white",
-                         "axes.titleweight": "normal", "axes.labelcolor": "black",
-                         "text.color": "black"}):
-        fig, (axl, axr) = plt.subplots(1, 2, figsize=(8.0, 2.1), dpi=200)
-        draw(axl, cats_l, "Separate corpora", letters[0])
-        draw(axr, cats_r, "Pooled", letters[1])
-        axl.set_ylabel("Per-gene Spearman ρ", fontsize=7.5, fontweight="bold")
-        fig.tight_layout()
-
-        for ext in ("png", "pdf"):
-            fig.savefig(output / f"Fig3EF.{ext}", bbox_inches="tight")
-        plt.close(fig)
+        ax.set_title(title, loc="left", fontsize=15)
+    axes[0].set_ylabel("Per-gene Spearman ρ", fontsize=12)
+    axes[0].text(0, -.38, "F = Fennec curated data\nCM = CMsiRNAdb",
+                 transform=axes[0].transAxes, fontsize=12, va="top")
+    axes[1].set_ylabel("Row-weighted mean\nwithin-gene Spearman ρ", fontsize=12)
+    draw_block_boxes(series, axes[2])
+    for ax in axes:
+        ax.set_facecolor("white")
+    fig.savefig(output / "Fig3EFG.png", dpi=200, facecolor="white")
+    plt.close(fig)
 
 
 def plot_ranking(series, output):
@@ -201,10 +166,8 @@ def plot_ranking(series, output):
     genes = ["TTR", "C3", "SOD1", "MAPT", "SCN9A", "HAO1", "APP", "TMPRSS6"]
     colours = ["#E24A33", "#348ABD", "#988ED5", "#777777", "#FBC15E", "#8EBA42",
                "#FFB5B8", "#4C566A"]
-    fig = plt.figure(figsize=(11, 5.3), dpi=240, layout="constrained")
-    grid = fig.add_gridspec(1, 2, width_ratios=[1, 1.35], wspace=0.05)
     with plt.style.context(["default", "ggplot"]):
-        ax = fig.add_subplot(grid[0])
+        fig, ax = plt.subplots(figsize=(6.4, 4.8), dpi=220)
         bins = np.histogram_bin_edges(pub, bins=20)
         groups = pub.groupby(level="gene")
         active = [(g, c) for g, c in zip(genes, colours) if g in groups.groups]
@@ -213,19 +176,14 @@ def plot_ranking(series, output):
                 color=[c for _, c in reversed(active)], label=[g for g, _ in reversed(active)],
                 alpha=0.75, edgecolor="white", linewidth=0.35)
         handles, labels = ax.get_legend_handles_labels()
-        ax.legend(handles[::-1], labels[::-1], title="Gene", loc="upper left", fontsize=7, ncol=2)
+        ax.legend(handles[::-1], labels[::-1], title="Gene", loc="upper left", fontsize=9)
         ax.axvline(pub.mean(), color="red", linestyle="--", linewidth=1.5)
-        ax.set_title("A   Publication-trained model", loc="left", fontsize=13, fontweight="bold")
-        ax.set_xlabel("Mean Spearman ρ")
+        ax.set_title("Chemistry ranking on held-out publication genes")
+        ax.set_xlabel("Mean within-condition Spearman ρ")
         ax.set_ylabel("Sequence pairs")
         ax.yaxis.get_major_locator().set_params(integer=True)
-    comparison = fig.add_subplot(grid[1])
-    draw_block_boxes(series, comparison)
-    fig.savefig(output / "S12.png", bbox_inches="tight")
+        fig.savefig(output / "S12.png", bbox_inches="tight")
     plt.close(fig)
-
-
-BOX = dict(facecolor=SURFACE, edgecolor="none", alpha=0.82, pad=2.0)
 
 
 def draw_block_boxes(series, ax):
@@ -235,14 +193,13 @@ def draw_block_boxes(series, ax):
     centres = y * 2.5
     for idx, corpus in enumerate(("CM", "PUB")):
         y = centres + (0.54 if idx == 0 else -0.54)
-        data, pos, cols = [], [], []
+        data, pos = [], []
         panel = series.loc[corpus]
         color = (ORANGE, BLUE)[idx]
         for yi, key in zip(y, arms):
             values = panel[key].values
             data.append(values)
             pos.append(yi)
-            cols.append(color)
             ax.scatter(values, yi + rng.uniform(-0.18, 0.18, len(values)),
                        s=15, color=color, alpha=0.20,
                        edgecolor="none", zorder=2)
@@ -251,8 +208,8 @@ def draw_block_boxes(series, ax):
                         medianprops=dict(color=INK, linewidth=2.2),
                         whiskerprops=dict(color=INK2, linewidth=1.2),
                         capprops=dict(color=INK2, linewidth=1.2))
-        for patch, c in zip(bp["boxes"], cols):
-            patch.set_facecolor(c)
+        for patch in bp["boxes"]:
+            patch.set_facecolor(color)
             patch.set_alpha(0.40)
             patch.set_edgecolor(INK2)
             patch.set_linewidth(1.0)
@@ -269,23 +226,22 @@ def draw_block_boxes(series, ax):
                     markeredgewidth=2, zorder=5)
             ax.scatter([m], [yi], s=135, marker="D", color=INK, edgecolor=SURFACE,
                        linewidth=1.6, zorder=6)
-            ax.text(m, yi + 0.34, f"{m:+.3f}", ha="center", va="bottom", fontsize=9.5,
-                    fontweight="bold", color=INK, bbox=BOX, zorder=7)
+            ax.text(m, yi + 0.34, f"{m:+.3f}", ha="center", va="bottom", fontsize=9,
+                    fontweight="bold", color=INK, bbox=dict(facecolor="white", edgecolor="none", pad=.6), zorder=7)
         ax.axvline(0, color="#b9b8b3", linewidth=1.0, zorder=1)
         ax.set_xlim(-1.05, 1.05)
-        ax.set_ylim(-0.62, len(arms) - 0.30)
-        ax.xaxis.grid(True, color=GRID, linewidth=0.8)
-        ax.set_axisbelow(True)
-        ax.set_title("B   Within-block ranking on held-out genes",
-                     loc="left", fontsize=13, fontweight="bold")
-        ax.set_xlabel("Mean Spearman ρ")
-    ax.set_yticks(centres, ["Pooled", "Publication", "CMsiRNAdb", "Shuffled"])
-    ax.set_ylabel("Training corpus")
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("G   Within-block chemistry ranking", loc="left", fontsize=15)
+    ax.set_xlabel("Mean Spearman ρ", fontsize=12)
+    ax.set_yticks(centres, ["Pooled", "Fennec curated\ndata", "CMsiRNAdb", "Shuffled"], fontsize=11)
     ax.set_ylim(-1.2, centres.max() + 1.3)
-    handles = [Patch(facecolor=c, alpha=0.6, label=l) for c, l in
-               [(ORANGE, "CMsiRNAdb"), (BLUE, "Publication")]]
-    ax.legend(handles=handles, ncol=2, frameon=False, loc="upper right",
-              bbox_to_anchor=(1, 1.10), fontsize=9)
+    handles = [Patch(facecolor=c, alpha=0.6, label=label) for c, label in
+               [(ORANGE, "CMsiRNAdb"), (BLUE, "Fennec curated data")]]
+    legend = ax.legend(handles=handles, ncol=2, frameon=False, loc="upper right",
+                       bbox_to_anchor=(1, -.22), fontsize=9)
+    for label in legend.get_texts():
+        label.set_fontsize(12)
 
 
 if __name__ == "__main__":
@@ -296,6 +252,7 @@ if __name__ == "__main__":
     path = Path(__file__).parent / "data" / "figure_data.json"
     data = json.loads(path.read_text())
     plot_intake(data["intake"], output)
-    plot_transfer(data["transfer_mean_and_1.96sem"], output)
     series = pd.DataFrame(data["sequence_series"]).set_index(["corpus", "gene", "base"])
+    nested = pd.DataFrame(data["nested_spearman_20261217"])
+    plot_fig3(data["transfer_mean_and_1.96sem"], nested, series, output)
     plot_ranking(series, output)
